@@ -21,13 +21,11 @@ public class PlayerCar : MonoBehaviour
     }
     void playerinput() 
     {
-        //verticalInput = ;
-        //horizontalInput = ;
+
     }
     void PlayerMovement() 
     {
-        direction = orientation.forward + orientation.right;
-        rb.AddForce(direction.normalized * playerSpeed*10.0f, ForceMode.Force);
+        rb.linearVelocity = transform.forward*playerSpeed;
     }
     void LeftButton() 
     { 
