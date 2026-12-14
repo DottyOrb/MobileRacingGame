@@ -183,7 +183,7 @@ GameObject:
   - component: {fileID: 3515443923035209878}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -299,7 +299,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0c1ce58ae63cc0429307bcd77730485, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCar
-  playerSpeed: 5
+  moveSpeed: 8
+  turnSpeed: 16
   orientation: {fileID: 3479509606116372032}
 --- !u!143 &3515443923035209878
 CharacterController:

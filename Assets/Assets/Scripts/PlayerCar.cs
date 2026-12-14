@@ -3,31 +3,21 @@ using UnityEngine.EventSystems;
 
 public class PlayerCar : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed;
-    [SerializeField] private float turnSpeed;
-    public float rightTurn;
+    [SerializeField] private float moveSpeed = 8;
+    [SerializeField] private float turnSpeed = 16;
+    private float rightTurn;
     private Vector3 direction;
     
-    //private Rigidbody rb;
     public Transform orientation;
     private CharacterController controller;
-    bool onGrass;
+    public float MoveSpeed { get { return moveSpeed; } set { moveSpeed = value; } }
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //rb = GetComponent<Rigidbody>();
         controller = GetComponent<CharacterController>();
     }
 
-    void Update()
-    {
-        if (onGrass)
-        { moveSpeed = 2; }
-        else if (!onGrass)
-        { moveSpeed = 6; }
-    }
 
     void FixedUpdate() 
     {
@@ -36,7 +26,7 @@ public class PlayerCar : MonoBehaviour
 
     void PlayerMovement() 
     {
-        //rb.linearVelocity = transform.forward*moveSpeed;
+        turnSpeed = 128 / moveSpeed;
         transform.Rotate(0, rightTurn * turnSpeed * Time.deltaTime, 0);
         direction = transform.forward*moveSpeed;
         controller.Move(direction * Time.deltaTime);
@@ -56,10 +46,12 @@ public class PlayerCar : MonoBehaviour
     }
     public void BrakePedal() 
     { 
-        moveSpeed = 1;
+        moveSpeed = 4.0f;
+        Debug.Log("brake1");
     }
     public void noBrake() 
     {
-        moveSpeed = 10;
+        moveSpeed = 8.0f;
+        Debug.Log("brake2");
     }
 }
