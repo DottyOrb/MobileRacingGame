@@ -558,6 +558,7 @@ GameObject:
   - component: {fileID: 478732695}
   - component: {fileID: 478732694}
   - component: {fileID: 478732697}
+  - component: {fileID: 478732698}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -645,10 +646,19 @@ MonoBehaviour:
   PopUp: {fileID: 1658901355}
   creditText: {fileID: 1548377781}
   resultsText: {fileID: 1999430099}
-  GotGreen: 0
-  GotOrange: 0
-  GotPurple: 0
   credits: 5
+--- !u!114 &478732698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478732693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e318c6be839b80c458fe8caf0a474f06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Saving
 --- !u!1 &673960793
 GameObject:
   m_ObjectHideFlags: 0

@@ -15175,7 +15175,7 @@ GameObject:
   - component: {fileID: 2123078608}
   - component: {fileID: 2123078607}
   m_Layer: 5
-  m_Name: ShopText
+  m_Name: PageTitleText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

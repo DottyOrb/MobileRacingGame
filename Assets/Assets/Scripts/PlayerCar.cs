@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -7,7 +8,7 @@ public class PlayerCar : MonoBehaviour
     [SerializeField] private float turnSpeed = 16;
     private float rightTurn;
     private Vector3 direction;
-    
+    public TMP_Text speedo;
     public Transform orientation;
     private CharacterController controller;
     public float MoveSpeed { get { return moveSpeed; } set { moveSpeed = value; } }
@@ -16,6 +17,7 @@ public class PlayerCar : MonoBehaviour
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        speedo.text = moveSpeed.ToString();
     }
 
 
@@ -46,12 +48,12 @@ public class PlayerCar : MonoBehaviour
     }
     public void BrakePedal() 
     { 
-        moveSpeed = 4.0f;
+        moveSpeed = moveSpeed/2;
         Debug.Log("brake1");
     }
     public void noBrake() 
     {
-        moveSpeed = 8.0f;
+        moveSpeed = moveSpeed*2;
         Debug.Log("brake2");
     }
 }

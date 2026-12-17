@@ -38,7 +38,7 @@ public class PauseMenu : MonoBehaviour
     public void LevelButton() 
     {
         TogglePause();
-        //SceneManager.LoadScene("LevelSelect");
+        SceneManager.LoadScene("LevelSelect");
     }
     public void MenuButton() 
     {

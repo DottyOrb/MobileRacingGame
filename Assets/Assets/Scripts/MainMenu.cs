@@ -14,6 +14,7 @@ public class MainMenu : MonoBehaviour
     {
         
     }
+
     public void LevelButton() 
     {
         SceneManager.LoadScene("LevelSelect");

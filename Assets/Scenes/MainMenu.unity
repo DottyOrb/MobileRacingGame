@@ -634,6 +634,7 @@ GameObject:
   - component: {fileID: 513955188}
   - component: {fileID: 513955187}
   - component: {fileID: 513955190}
+  - component: {fileID: 513955191}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -714,6 +715,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd638ae6db5981748911c7cd8d017964, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+--- !u!114 &513955191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513955186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e318c6be839b80c458fe8caf0a474f06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Saving
 --- !u!1 &653623230
 GameObject:
   m_ObjectHideFlags: 0
