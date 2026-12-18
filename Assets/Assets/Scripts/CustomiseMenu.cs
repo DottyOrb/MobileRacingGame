@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class CustomiseMenu : MonoBehaviour
+public class CustomiseMenu : MonoBehaviour, ISaveData
 {
     private bool greenUnlocked;
     private bool orangeUnlocked;
@@ -15,17 +15,10 @@ public class CustomiseMenu : MonoBehaviour
     public GameObject warning;
     public TMP_Text CarTxt;
     private string ColourString;
-    private Saving saving;
     void Start()
     {
-        saving = gameObject.AddComponent<Saving>();
-        carColour = saving.CarColour;
-        greenUnlocked = saving.HasGreen;
-        orangeUnlocked = saving.HasOrange;
-        purpleUnlocked = saving.HasPurple;
         warning.SetActive(false);
         aesthetics();
-        Debug.Log("test2");
     }
     private void aesthetics() 
     {
@@ -51,8 +44,19 @@ public class CustomiseMenu : MonoBehaviour
         }
         CarTxt.text = "Current Car: " + ColourString;
         Debug.Log("Test1");
-        saving.CarColour = carColour;
     }
+    public void DataLoad(SaveData data) 
+    {
+        this.greenUnlocked = data.GreenUnlocked;
+        this.orangeUnlocked = data.OrangeUnlocked;
+        this.purpleUnlocked = data.PurpleUnlocked;
+        this.carColour = data.CarColour;
+    }
+    public void DataSave(ref SaveData data) 
+    { 
+        data.CarColour = this.carColour;
+    }
+
     public void BlueButton() 
     {
         carColour = 0;
@@ -105,6 +109,7 @@ public class CustomiseMenu : MonoBehaviour
     }
     public void HomeButton()
     {
+        SaveManager.instance.SaveToFile();
         SceneManager.LoadScene("MainMenu");
     }
 }
