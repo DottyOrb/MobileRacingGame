@@ -19,12 +19,13 @@ public class SaveManager : MonoBehaviour
             Debug.LogError("Found more than one SaveManager in the scene");
         }
         instance = this;
+        this.FileHandler = new FileHandler(Application.persistentDataPath, fileName);//moving these two up to hopefully stop theNullReferenceException in LevelSelect.cs - if it doesn't work move it back down.
+        this.saveObjects = FindAllSaveObjects();
     }
-
+    
     private void Start()
     {
-        this.FileHandler = new FileHandler(Application.persistentDataPath, fileName);
-        this.saveObjects = FindAllSaveObjects();
+        
         LoadFromFile();
     }
     public void NewGame() 
@@ -59,8 +60,9 @@ public class SaveManager : MonoBehaviour
     }
 
     private List<ISaveData> FindAllSaveObjects() 
-    { 
-        IEnumerable<ISaveData> saveObjects = FindObjectsOfType<MonoBehaviour>().OfType<ISaveData>();
+    {
+        //IEnumerable<ISaveData> saveObjects = FindObjectsOfType<MonoBehaviour>().OfType<ISaveData>(); // 0utdated and replaced
+        IEnumerable<ISaveData> saveObjects = FindObjectsByType<MonoBehaviour>(sortMode:FindObjectsSortMode.InstanceID).OfType<ISaveData>();//default sort mode of old method is instantID - https://docs.unity.com/en-us/engine/7000.0/script-reference/unityengine/object/findobjectsoftype
         return new List<ISaveData>(saveObjects);
     }
 

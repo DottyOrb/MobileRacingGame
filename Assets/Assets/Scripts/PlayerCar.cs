@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -5,6 +6,7 @@ using UnityEngine.UIElements;
 
 public class PlayerCar : MonoBehaviour, ISaveData
 {
+    //basics and movement
     [SerializeField] private float moveSpeed = 8;
     [SerializeField] private float turnSpeed = 16;
     private float rightTurn;
@@ -15,7 +17,7 @@ public class PlayerCar : MonoBehaviour, ISaveData
     private SpriteRenderer spriteRenderer;
     private CharacterController controller;
     public float MoveSpeed { get { return moveSpeed; } set { moveSpeed = value; } }
-
+    
     //sprites
     private int carColour;
     public Sprite BlueN;
@@ -27,14 +29,19 @@ public class PlayerCar : MonoBehaviour, ISaveData
     public Sprite PurpleN;
     public Sprite PurpleB;
     private bool isBraking;
-
+    //end of level
+    private int checkpointsPassed;
+    private LevelEnd levelEnd;
+    
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        speedo.text = moveSpeed.ToString();
+        
         SwapSprites();
+        checkpointsPassed = 0;
+        levelEnd = FindFirstObjectByType<LevelEnd>();
     }
 
     public void DataLoad(SaveData data) 
@@ -45,7 +52,10 @@ public class PlayerCar : MonoBehaviour, ISaveData
     { 
         
     }
-
+    private void Update()
+    {
+        speedo.text = string.Format("{0:00}",moveSpeed);
+    }
     void FixedUpdate() 
     {
         PlayerMovement();
@@ -59,11 +69,11 @@ public class PlayerCar : MonoBehaviour, ISaveData
             {
                 spriteRenderer.sprite = GreenB;
             }
-            if (carColour == 2) 
+            else if (carColour == 2) 
             {
                 spriteRenderer.sprite = OrangeB;
             }
-            if (carColour == 3) 
+            else if (carColour == 3) 
             { 
                 spriteRenderer.sprite = PurpleB;
             }
@@ -78,11 +88,11 @@ public class PlayerCar : MonoBehaviour, ISaveData
             {
                 spriteRenderer.sprite = GreenN;
             }
-            if (carColour == 2)
+            else if (carColour == 2)
             {
                 spriteRenderer.sprite = OrangeN;
             }
-            if (carColour == 3)
+            else if (carColour == 3)
             {
                 spriteRenderer.sprite = PurpleN;
             }
@@ -124,5 +134,17 @@ public class PlayerCar : MonoBehaviour, ISaveData
         isBraking = false;
         moveSpeed = moveSpeed*2;
         SwapSprites();
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "Checkpoint") 
+        {
+            Debug.Log("checkpoint");
+            checkpointsPassed++;
+            if (checkpointsPassed >= 3) 
+            {
+                levelEnd.ShowScore();
+            }
+        }
     }
 }

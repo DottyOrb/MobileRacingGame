@@ -4,13 +4,16 @@ using UnityEngine.Rendering;
 public class CheckpointLogic : MonoBehaviour
 {
     [SerializeField] private bool isFinish;
-    public bool activateFinish;
-    private GameObject CheckpointObject;
+    public int CheckpointsPassed;
+    private GameObject[] CheckpointObject;
+    public GameObject WinScreen;
+    private LevelEnd levelEnd;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        activateFinish = false;
-        CheckpointObject = GetComponent<GameObject>();
+        WinScreen.SetActive(false);
+        CheckpointsPassed = 0;
+        CheckpointObject = GameObject.FindGameObjectsWithTag("Checkpoint");
     }
 
     // Update is called once per frame
@@ -21,15 +24,12 @@ public class CheckpointLogic : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        
-        if (isFinish) 
+        Debug.Log("checkpoint");
+        CheckpointsPassed++;
+        if (CheckpointsPassed > 2)
         {
-            if (activateFinish) { Debug.Log("End of Level"); }
-            
-        }
-        if (!isFinish)
-        { 
-            activateFinish = true;
+            WinScreen.SetActive(true);
+            levelEnd.ShowScore();
         }
     }
 }

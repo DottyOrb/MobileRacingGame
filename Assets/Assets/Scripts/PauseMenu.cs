@@ -27,7 +27,7 @@ public class PauseMenu : MonoBehaviour
     public void PauseButton() 
     {
         //remember to link this to pause button
-        Debug.Log("Help me");
+        //Debug.Log("Help me");
         TogglePause();
     }
     public void RetryButton() 

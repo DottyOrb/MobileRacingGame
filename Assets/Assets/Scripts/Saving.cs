@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Saving : MonoBehaviour
 {
+    //my first attempt at saving - superseded by new save system
     private int carColour;
     private bool hasGreen;
     private bool hasOrange;

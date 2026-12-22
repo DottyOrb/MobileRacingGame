@@ -10,28 +10,25 @@ public class Gacha : MonoBehaviour, ISaveData
     public GameObject Gacha4;
     public GameObject PopUp;
     public TMP_Text creditText;
-    public TMP_Text resultsText;
     private bool GotGreen;
     private bool GotOrange;
     private bool GotPurple;
     private int credits;
     private int results;
-    //private Saving saving;
 
+    private void Awake()
+    {
+        
+    }
     void Start()
     {
-        //saving = gameObject.AddComponent<Saving>();
-        //credits = saving.Credits;
-        //GotGreen = saving.HasGreen;
-        //GotOrange = saving.HasOrange;
-        //GotPurple = saving.HasPurple;
         Gacha1.SetActive(false);
         Gacha2.SetActive(false);
         Gacha3.SetActive(false);
         Gacha4.SetActive(false);
         PopUp.SetActive(false);
+        SaveManager.instance.LoadFromFile();//calling like this is potentially causing issues
         creditText.text = "Credits: " + credits.ToString();
-        resultsText.text = results.ToString();
     }
     public void DataLoad(SaveData data) 
     { 
@@ -56,7 +53,6 @@ public class Gacha : MonoBehaviour, ISaveData
             //Money
             Gacha1.SetActive(true);
             credits++;
-            //saving.Credits = credits;
             Debug.Log("Money");
         }
         else if ((results > 10) && (results < 15))
@@ -66,12 +62,10 @@ public class Gacha : MonoBehaviour, ISaveData
             if (!GotGreen)
             {
                 GotGreen = true;
-                //saving.HasGreen = true;
             }
             else if (GotGreen) 
             { 
                 credits++;
-                //saving.Credits = credits;
             }
             Debug.Log("Green");
         }
@@ -82,12 +76,10 @@ public class Gacha : MonoBehaviour, ISaveData
             if (!GotOrange)
             {
                 GotOrange = true;
-                //saving.HasOrange = true;
             }
             else if (GotOrange) 
             {
                 credits++;
-                //saving.Credits = credits;
             }
             Debug.Log("Orange");
         }
@@ -98,27 +90,23 @@ public class Gacha : MonoBehaviour, ISaveData
             if (!GotPurple)
             {
                 GotPurple = true;
-                //saving.HasPurple = true;
             }
             else if (GotPurple)
             {
                 credits++;
-                //saving.Credits = credits;
             }
             Debug.Log("Purple");
         }
         creditText.text = "Credits: " + credits.ToString();
-        resultsText.text = results.ToString();
 
         Debug.Log(results);
-        SaveManager.instance.SaveToFile();
+        SaveManager.instance.SaveToFile(); //calls to save using the new system
     }
     public void gachaButton() 
     {
         if (credits > 0) 
         {
             credits--;
-            //saving.Credits = credits;
             Pull();
         }
     }

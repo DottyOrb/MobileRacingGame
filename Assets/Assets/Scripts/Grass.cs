@@ -12,10 +12,10 @@ public class Grass : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        car.MoveSpeed = car.MoveSpeed/4;
+        car.MoveSpeed = car.MoveSpeed/3;
     }
     private void OnTriggerExit(Collider other)
     {
-        car.MoveSpeed = car.MoveSpeed*4;
+        car.MoveSpeed = car.MoveSpeed*3;
     }
 }

@@ -17,6 +17,7 @@ public class CustomiseMenu : MonoBehaviour, ISaveData
     private string ColourString;
     void Start()
     {
+        SaveManager.instance.LoadFromFile();
         warning.SetActive(false);
         aesthetics();
     }
@@ -60,6 +61,7 @@ public class CustomiseMenu : MonoBehaviour, ISaveData
     public void BlueButton() 
     {
         carColour = 0;
+        //SaveManager.instance.SaveToFile();
         aesthetics();
         blueCarImages.SetActive(true);
     }
@@ -68,6 +70,7 @@ public class CustomiseMenu : MonoBehaviour, ISaveData
         if (greenUnlocked)
         {
             carColour = 1;
+            //SaveManager.instance.SaveToFile();
             aesthetics();
             greenCarImages.SetActive(true);
         }
@@ -81,6 +84,7 @@ public class CustomiseMenu : MonoBehaviour, ISaveData
         if (orangeUnlocked)
         {
             carColour = 2;
+            //SaveManager.instance.SaveToFile();
             aesthetics();
             orangeCarImages.SetActive(true);
         }
@@ -94,6 +98,7 @@ public class CustomiseMenu : MonoBehaviour, ISaveData
         if (purpleUnlocked)
         {
             carColour = 3;
+            //SaveManager.instance.SaveToFile();
             aesthetics();
             purpleCarImages.SetActive(true);
         }
@@ -109,7 +114,7 @@ public class CustomiseMenu : MonoBehaviour, ISaveData
     }
     public void HomeButton()
     {
-        SaveManager.instance.SaveToFile();
+        SaveManager.instance.SaveToFile();//this should be the only save operation needed
         SceneManager.LoadScene("MainMenu");
     }
 }

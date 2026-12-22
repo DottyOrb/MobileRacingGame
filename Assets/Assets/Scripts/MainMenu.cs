@@ -11,9 +11,13 @@ public class MainMenu : MonoBehaviour
     {
         SceneManager.LoadScene("CustomiseMenu");
     }
-    public void ShopButton() 
+    public void GachaButton() 
     {
         SceneManager.LoadScene("ShopSceneGacha");
+    }
+    public void ShopButton() 
+    {
+        SceneManager.LoadScene("ShopSceneMain");
     }
 
 }

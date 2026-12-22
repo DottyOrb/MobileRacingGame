@@ -644,8 +644,6 @@ MonoBehaviour:
   Gacha4: {fileID: 1021096099}
   PopUp: {fileID: 1658901355}
   creditText: {fileID: 1548377781}
-  resultsText: {fileID: 1999430099}
-  credits: 0
 --- !u!1 &673960793
 GameObject:
   m_ObjectHideFlags: 0
@@ -1293,7 +1291,7 @@ Transform:
   m_GameObject: {fileID: 1261800893}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -50.26197, y: -0.83902, z: 12.35195}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2005,7 +2003,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.83137256, b: 0, a: 1}
+  m_Color: {r: 0.10568706, g: 0.8962264, b: 0.7956889, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2391,7 +2389,7 @@ GameObject:
   - component: {fileID: 2096670524}
   - component: {fileID: 2096670523}
   m_Layer: 5
-  m_Name: ShopText
+  m_Name: PageTitleText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2436,7 +2434,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Shop
+  m_text: Gacha
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: adc8c4d52c0dd7b4f9ab37e24cdb4dc1, type: 2}
   m_sharedMaterial: {fileID: -2428888388252260637, guid: adc8c4d52c0dd7b4f9ab37e24cdb4dc1, type: 2}
